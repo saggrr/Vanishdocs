@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EphemDocs | Securely send documents that disappear</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error": "#ffffff",
+              "outline-variant": "#c5c5d4",
+              "on-primary-fixed-variant": "#293ca0",
+              "on-tertiary": "#ffffff",
+              "on-tertiary-container": "#dbcaff",
+              "on-secondary-container": "#5c647a",
+              "error": "#ba1a1a",
+              "inverse-on-surface": "#eaf1ff",
+              "surface-container-lowest": "#ffffff",
+              "secondary": "#565e74",
+              "outline": "#757684",
+              "on-secondary-fixed": "#131b2e",
+              "tertiary-fixed-dim": "#d0bcff",
+              "on-primary": "#ffffff",
+              "primary-fixed-dim": "#bac3ff",
+              "surface-variant": "#d3e4fe",
+              "on-tertiary-fixed": "#23005c",
+              "surface-bright": "#f8f9ff",
+              "on-secondary-fixed-variant": "#3f465c",
+              "secondary-fixed-dim": "#bec6e0",
+              "surface-container-highest": "#d3e4fe",
+              "on-surface": "#0b1c30",
+              "on-error-container": "#93000a",
+              "on-secondary": "#ffffff",
+              "surface-container-high": "#dce9ff",
+              "secondary-container": "#dae2fd",
+              "inverse-primary": "#bac3ff",
+              "on-primary-container": "#cacfff",
+              "primary-container": "#3f51b5",
+              "surface": "#f8f9ff",
+              "inverse-surface": "#213145",
+              "primary": "#24389c",
+              "tertiary-container": "#6935d2",
+              "tertiary": "#510cba",
+              "secondary-fixed": "#dae2fd",
+              "primary-fixed": "#dee0ff",
+              "surface-container-low": "#eff4ff",
+              "background": "#f8f9ff",
+              "tertiary-fixed": "#e9ddff",
+              "on-primary-fixed": "#00105c",
+              "on-background": "#0b1c30",
+              "on-tertiary-fixed-variant": "#5516be",
+              "on-surface-variant": "#454652",
+              "surface-tint": "#4355b9",
+              "surface-container": "#e5eeff",
+              "surface-dim": "#cbdbf5",
+              "error-container": "#ffdad6"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .bg-primary-gradient {
+            background: linear-gradient(135deg, #24389c 0%, #510cba 100%);
+        }
+        .ghost-border {
+            outline: 1px solid rgba(197, 197, 212, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl shadow-sm">
+<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<div class="text-2xl font-extrabold tracking-tighter text-indigo-900">
+            EphemDocs
+        </div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-indigo-700 font-semibold border-b-2 border-indigo-600 transition-colors" href="#">Product</a>
+<a class="text-slate-600 hover:text-indigo-600 transition-colors" href="#">Pricing</a>
+<a class="text-slate-600 hover:text-indigo-600 transition-colors" href="#">Features</a>
+<a class="text-slate-600 hover:text-indigo-600 transition-colors" href="#">Documentation</a>
+</div>
+<div class="flex items-center space-x-4">
+<button class="text-slate-600 font-medium hover:text-indigo-600 transition-colors active:scale-95 duration-200">Log In</button>
+<button class="bg-primary-gradient text-white px-5 py-2 rounded-full font-semibold text-sm active:scale-95 duration-200 shadow-lg shadow-primary/20">Start Free</button>
+</div>
+</div>
+</nav>
+<main class="pt-24">
+<!-- Hero Section -->
+<section class="relative overflow-hidden px-6 py-24 md:py-32 max-w-7xl mx-auto flex flex-col items-center text-center">
+<div class="absolute -z-10 top-0 left-1/2 -translate-x-1/2 w-full h-[600px] opacity-20 pointer-events-none">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-primary rounded-full blur-[120px]"></div>
+</div>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-container-high text-on-tertiary-fixed-variant text-xs font-semibold mb-6 tracking-wide uppercase">
+            Now in Private Beta
+        </span>
+<h1 class="font-headline font-extrabold text-4xl md:text-6xl lg:text-7xl tracking-tight text-on-surface mb-6 max-w-4xl leading-[1.1]">
+            Securely send documents that <span class="text-transparent bg-clip-text bg-primary-gradient">disappear.</span>
+</h1>
+<p class="text-lg md:text-xl text-on-surface-variant max-w-2xl mb-10 leading-relaxed font-medium">
+            Ephemeral sharing for developers and privacy-conscious teams. Set rules, share links, and let your data self-destruct.
+        </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary-gradient text-white px-8 py-4 rounded-full font-semibold text-lg hover:shadow-xl hover:shadow-primary/25 transition-all active:scale-95">
+                Start Free
+            </button>
+<button class="bg-surface-container-highest text-on-primary-fixed-variant px-8 py-4 rounded-full font-semibold text-lg hover:bg-surface-container-high transition-all active:scale-95">
+                Create Secure Link
+            </button>
+</div>
+<div class="mt-20 w-full max-w-5xl rounded-2xl overflow-hidden shadow-2xl ghost-border bg-surface-container-lowest p-2">
+<img alt="EphemDocs Dashboard showing active secure documents and countdown timers" class="w-full rounded-xl" data-alt="Modern minimalist SaaS dashboard interface with security document management and ephemeral countdown timers in deep indigo and white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCR1Pk4qVqauULcIEzNqySNUewSYD43h3EucbN77XsTa5I2IDu3MNL-VVSDEUEYHN2UdTG3vUCggi7Ucez9miAt5Ep7ohGgG0O9vx_6ruX-Sdb-EMFQCGBVRA9zc0cu5RNoh2NXifH1Z4znrpZuiv3ck4TQMS972SPkQoennBp5As_lBekbK05erPnbASRYi8jKvOvD1kJA13xspahmDps7C0739cyIN9Y6zjWR83tYm1xlJzM0QMvtz57cpmD3QRlDJIS8LmICMPPh"/>
+</div>
+</section>
+<!-- Features Grid -->
+<section class="bg-surface-container-low py-24 px-6">
+<div class="max-w-7xl mx-auto">
+<div class="mb-16">
+<h2 class="font-headline font-bold text-3xl md:text-4xl tracking-tight text-on-surface mb-4">
+                    Engineered for Impermanence
+                </h2>
+<p class="text-on-surface-variant max-w-xl font-medium">
+                    Data shouldn't last forever. Our tools give you granular control over the lifespan of your sensitive information.
+                </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl ghost-border hover:bg-surface-container-high transition-colors group">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+</div>
+<h3 class="font-headline font-bold text-xl mb-3 text-on-surface">Self-destruct</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Set precise time-based or view-based expiry rules for every link you generate.</p>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl ghost-border hover:bg-surface-container-high transition-colors group">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</div>
+<h3 class="font-headline font-bold text-xl mb-3 text-on-surface">View tracking</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Real-time alerts when your document is accessed, including geolocation and device data.</p>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl ghost-border hover:bg-surface-container-high transition-colors group">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+</div>
+<h3 class="font-headline font-bold text-xl mb-3 text-on-surface">Password protection</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Add an extra layer of security with custom passwords and multi-factor authentication.</p>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl ghost-border hover:bg-surface-container-high transition-colors group">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="enhanced_encryption">enhanced_encryption</span>
+</div>
+<h3 class="font-headline font-bold text-xl mb-3 text-on-surface">Zero-knowledge encryption</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">We never see your data. Everything is encrypted client-side before it ever hits our servers.</p>
+</div>
+<!-- Card 5 -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl ghost-border hover:bg-surface-container-high transition-colors group">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="rule">rule</span>
+</div>
+<h3 class="font-headline font-bold text-xl mb-3 text-on-surface">Programmable rules</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Automate expiry, IP restrictions, and download limits via our robust API and dashboard.</p>
+</div>
+<!-- Card 6 -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl ghost-border hover:bg-surface-container-high transition-colors group">
+<div class="w-12 h-12 rounded-xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="live_tv">live_tv</span>
+</div>
+<h3 class="font-headline font-bold text-xl mb-3 text-on-surface">Live-view mode</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Collaborate in real-time on ephemeral documents without leaving any permanent digital footprint.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works -->
+<section class="py-32 px-6 max-w-7xl mx-auto">
+<h2 class="font-headline font-bold text-3xl md:text-4xl tracking-tight text-on-surface mb-20 text-center">
+            Three steps to total privacy.
+        </h2>
+<div class="relative flex flex-col md:flex-row justify-between gap-12">
+<!-- Line background for desktop -->
+<div class="hidden md:block absolute top-12 left-0 w-full h-0.5 bg-outline-variant/30 -z-10"></div>
+<div class="flex-1 flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full bg-surface-container-lowest shadow-xl flex items-center justify-center text-primary mb-8 border border-outline-variant/20">
+<span class="material-symbols-outlined text-4xl" data-icon="post_add">post_add</span>
+</div>
+<h4 class="font-headline font-bold text-xl mb-4">Create document</h4>
+<p class="text-on-surface-variant text-sm px-4">Upload a file or paste text directly into our secure editor.</p>
+</div>
+<div class="flex-1 flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full bg-surface-container-lowest shadow-xl flex items-center justify-center text-tertiary mb-8 border border-outline-variant/20">
+<span class="material-symbols-outlined text-4xl" data-icon="settings_suggest">settings_suggest</span>
+</div>
+<h4 class="font-headline font-bold text-xl mb-4">Set rules</h4>
+<p class="text-on-surface-variant text-sm px-4">Configure expiration, password protection, and access limits.</p>
+</div>
+<div class="flex-1 flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full bg-surface-container-lowest shadow-xl flex items-center justify-center text-indigo-500 mb-8 border border-outline-variant/20">
+<span class="material-symbols-outlined text-4xl" data-icon="share">share</span>
+</div>
+<h4 class="font-headline font-bold text-xl mb-4">Share link</h4>
+<p class="text-on-surface-variant text-sm px-4">Send a unique, encrypted link that vanishes once the rules are met.</p>
+</div>
+</div>
+</section>
+<!-- Use Cases (Bento Grid) -->
+<section class="bg-surface-container-low py-24 px-6">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-6 h-auto md:h-[600px]">
+<div class="md:col-span-2 md:row-span-2 bg-primary-gradient rounded-3xl p-10 text-white flex flex-col justify-end relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8 opacity-20">
+<span class="material-symbols-outlined text-[120px]" data-icon="key">key</span>
+</div>
+<h3 class="text-3xl font-headline font-bold mb-4">Share passwords securely</h3>
+<p class="text-primary-fixed-dim text-lg">Stop sending plaintext credentials via Slack or Email. Use self-destructing links for ultimate dev-ops hygiene.</p>
+</div>
+<div class="md:col-span-2 bg-surface-container-lowest rounded-3xl p-10 ghost-border flex flex-col justify-center">
+<h3 class="text-2xl font-headline font-bold mb-2">Send confidential files</h3>
+<p class="text-on-surface-variant">Client contracts and financial docs shouldn't sit in inboxes forever.</p>
+</div>
+<div class="bg-tertiary-container/30 rounded-3xl p-10 flex flex-col justify-center">
+<h3 class="text-xl font-headline font-bold mb-2 text-on-tertiary-fixed-variant">Developer secrets</h3>
+<p class="text-on-surface-variant text-sm">Safe environment variables sharing.</p>
+</div>
+<div class="bg-surface-container-high rounded-3xl p-10 flex flex-col justify-center">
+<h3 class="text-xl font-headline font-bold mb-2">Temporary collab</h3>
+<p class="text-on-surface-variant text-sm">Share logs or code snippets for debugging.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Section -->
+<section class="py-32 px-6 max-w-7xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline font-bold text-3xl md:text-5xl tracking-tight text-on-surface mb-4">Simple, transparent pricing</h2>
+<p class="text-on-surface-variant font-medium">Protect your data at any scale.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Free -->
+<div class="p-8 rounded-3xl bg-surface-container-low border border-transparent hover:border-outline-variant/30 transition-all flex flex-col">
+<h3 class="font-headline font-bold text-xl mb-2">Free</h3>
+<div class="text-3xl font-bold mb-6">₹0<span class="text-sm font-normal text-on-surface-variant">/mo</span></div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-center text-sm gap-2"><span class="material-symbols-outlined text-indigo-500 text-lg" data-icon="check_circle">check_circle</span> Text sharing only</li>
+<li class="flex items-center text-sm gap-2"><span class="material-symbols-outlined text-indigo-500 text-lg" data-icon="check_circle">check_circle</span> 1hr / 1 view limit</li>
+</ul>
+<button class="w-full py-3 rounded-xl bg-surface-container-lowest text-on-surface font-semibold text-sm transition-colors hover:bg-surface-container-high">Get Started</button>
+</div>
+<!-- Pro -->
+<div class="p-8 rounded-3xl bg-surface-container-lowest border-2 border-primary shadow-2xl shadow-primary/10 relative flex flex-col scale-105 z-10">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] uppercase font-bold tracking-widest px-4 py-1 rounded-full">Most Popular</div>
+<h3 class="font-headline font-bold text-xl mb-2">Pro</h3>
+<div class="text-3xl font-bold mb-6">₹399<span class="text-sm font-normal text-on-surface-variant">/mo</span></div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-center text-sm gap-2"><span class="material-symbols-outlined text-indigo-500 text-lg" data-icon="check_circle">check_circle</span> File uploads (50MB)</li>
+<li class="flex items-center text-sm gap-2"><span class="material-symbols-outlined text-indigo-500 text-lg" data-icon="check_circle">check_circle</span> 7-day maximum expiry</li>
+<li class="flex items-center text-sm gap-2"><span class="material-symbols-outlined text-indigo-500 text-lg" data-icon="check_circle">check_circle</span> Advanced view tracking</li>
+</ul>
+<button class="w-full py-3 rounded-xl bg-primary-gradient text-white font-semibold text-sm transition-transform hover:scale-105 active:scale-95">Upgrade to Pro</button>
+</div>
+<!-- Secure+ -->
+<div class="p-8 rounded-3xl bg-surface-container-low border border-transparent hover:border-outline-variant/30 transition-all flex flex-col">
+<h3 class="font-headline font-bold text-xl mb-2">Secure+</h3>
+<div class="text-3xl font-bold mb-6">₹999<span class="text-sm font-normal text-on-surface-variant">/mo</span></div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-center text-sm gap-2"><span class="material-symbols-outlined text-indigo-500 text-lg" data-icon="check_circle">check_circle</span> E2E Encryption</li>
+<li class="flex items-center text-sm gap-2"><span class="material-symbols-outlined text-indigo-500 text-lg" data-icon="check_circle">check_circle</span> Geo/IP Restrictions</li>
+<li class="flex items-center text-sm gap-2"><span class="material-symbols-outlined text-indigo-500 text-lg" data-icon="check_circle">check_circle</span> Self-destruct on download</li>
+</ul>
+<button class="w-full py-3 rounded-xl bg-surface-container-lowest text-on-surface font-semibold text-sm transition-colors hover:bg-surface-container-high">Go Secure+</button>
+</div>
+<!-- Team -->
+<div class="p-8 rounded-3xl bg-surface-container-low border border-transparent hover:border-outline-variant/30 transition-all flex flex-col">
+<h3 class="font-headline font-bold text-xl mb-2">Team</h3>
+<div class="text-3xl font-bold mb-6">₹1999<span class="text-sm font-normal text-on-surface-variant">/mo+</span></div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-center text-sm gap-2"><span class="material-symbols-outlined text-indigo-500 text-lg" data-icon="check_circle">check_circle</span> Admin controls</li>
+<li class="flex items-center text-sm gap-2"><span class="material-symbols-outlined text-indigo-500 text-lg" data-icon="check_circle">check_circle</span> API &amp; Webhooks</li>
+<li class="flex items-center text-sm gap-2"><span class="material-symbols-outlined text-indigo-500 text-lg" data-icon="check_circle">check_circle</span> Team analytics</li>
+</ul>
+<button class="w-full py-3 rounded-xl bg-surface-container-lowest text-on-surface font-semibold text-sm transition-colors hover:bg-surface-container-high">Contact Sales</button>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="bg-surface py-24 px-6 overflow-hidden">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row gap-12 items-center">
+<div class="md:w-1/3">
+<h2 class="font-headline font-bold text-3xl md:text-4xl tracking-tight text-on-surface mb-6">Built by privacy founders.</h2>
+<p class="text-on-surface-variant leading-relaxed font-medium">Rooted in security engineering and a commitment to radical digital transparency.</p>
+</div>
+<div class="md:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="bg-surface-container-lowest p-8 rounded-2xl shadow-sm ghost-border flex flex-col h-full">
+<p class="italic text-on-surface mb-8 font-medium leading-relaxed">"EphemDocs was born from a need for true digital privacy. We've built a protocol that ensures your data remains your own, even after you hit send."</p>
+<div class="mt-auto flex items-center gap-4">
+<div class="w-12 h-12 rounded-full ring-2 ring-primary/10 overflow-hidden shrink-0">
+<img alt="Sagar Jha" class="w-full h-full object-cover" data-alt="Professional studio portrait of a technology founder with a sharp look and soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJFaRT9q64ZITWoRX2IV-8Sm0NdW0KfD09L4r9tGeYxdV-IvUGc7undcsECHYQSiesknbWnDJ2kCuNZoXOA59nKggGW_Rrt4tQ6PVRDDOR4Qj7xQ9-upijyodty0JA3ZwzhDVzTnuboK9s9gNMUXO-ltJimdEH2LrQ6QWIhjeMDIyecQCrPth0U8CbvZXqIkk6pxfe63dDA5Rc8stMJauUdwjqZbJ7kFqUpJdc16CsVGoeZPczN43PKsVfBJ-Ogpts2igLyf1GwJZe"/>
+</div>
+<div>
+<div class="font-bold text-on-surface text-base">Sagar Jha</div>
+<div class="text-xs font-semibold text-primary uppercase tracking-wider">Founder &amp; CTO</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-8 rounded-2xl shadow-sm ghost-border flex flex-col h-full">
+<p class="italic text-on-surface mb-8 font-medium leading-relaxed">"Our mission is to make secure communication effortless. With EphemDocs, we're giving control back to the users, one self-destructing link at a time."</p>
+<div class="mt-auto flex items-center gap-4">
+<div class="w-12 h-12 rounded-full ring-2 ring-tertiary/10 overflow-hidden shrink-0">
+<img alt="Anshu Jha" class="w-full h-full object-cover" data-alt="Professional corporate headshot of a confident female executive in a modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVqdVE2zXdKnXc2_sp4TjsVomFHNB8q5yp9BuKk08dF9oPcmxWWwC9fsjoS0ORNK3aQgNgR2oqr_4IoqZtTBXGPBmbdUQZJ8PTQCmHT3B9TY_ktzp-95Q8DPoYS0d6-yfpoEhBchsEh6pXmaquTqA9reGv9MQa6lwEKO8MitHEwvsoTTmxJD7GU1GPfChuy0XydSdXCdnK4SgibTxfzp3y-9fUtSaliMmgV_t9BqdZIKCHXq33tN5gLbR2z_fXxl3AFNPa6Ra_BAwL"/>
+</div>
+<div>
+<div class="font-bold text-on-surface text-base">Anshu Jha</div>
+<div class="text-xs font-semibold text-tertiary-fixed-variant uppercase tracking-wider">Co-founder &amp; CEO</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-24 px-6">
+<div class="max-w-5xl mx-auto bg-indigo-900 rounded-[2rem] p-12 md:p-20 text-center text-white relative overflow-hidden">
+<div class="absolute top-0 right-0 w-[400px] h-[400px] bg-tertiary rounded-full blur-[100px] opacity-30 -translate-y-1/2 translate-x-1/2"></div>
+<div class="relative z-10">
+<h2 class="font-headline font-extrabold text-3xl md:text-5xl tracking-tight mb-8">Start sending self-destructing docs in seconds</h2>
+<p class="text-indigo-200 text-lg mb-10 max-w-xl mx-auto">Join 10,000+ users who trust EphemDocs for their sensitive communications.</p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<button class="bg-white text-indigo-900 px-8 py-4 rounded-full font-bold text-lg transition-transform hover:scale-105 active:scale-95 shadow-xl">Start Free Now</button>
+<button class="bg-indigo-800 text-white px-8 py-4 rounded-full font-bold text-lg border border-indigo-700 hover:bg-indigo-700 transition-colors">See the Docs</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-50 border-t border-slate-200">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 px-6 py-12 max-w-7xl mx-auto">
+<div class="col-span-2 md:col-span-1">
+<div class="text-xl font-bold text-indigo-900 mb-4">EphemDocs</div>
+<p class="text-slate-500 text-sm max-w-xs leading-relaxed">
+                Secure. Ephemeral. Intelligent. The modern standard for sensitive document sharing.
+            </p>
+</div>
+<div>
+<h5 class="font-headline font-semibold text-indigo-900 mb-4">Product</h5>
+<ul class="space-y-2">
+<li><a class="text-slate-500 text-sm hover:text-indigo-600 transition-colors" href="#">Pricing</a></li>
+<li><a class="text-slate-500 text-sm hover:text-indigo-600 transition-colors" href="#">Security</a></li>
+<li><a class="text-slate-500 text-sm hover:text-indigo-600 transition-colors" href="#">Enterprise</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-headline font-semibold text-indigo-900 mb-4">Company</h5>
+<ul class="space-y-2">
+<li><a class="text-slate-500 text-sm hover:text-indigo-600 transition-colors" href="#">Resources</a></li>
+<li><a class="text-slate-500 text-sm hover:text-indigo-600 transition-colors" href="#">Twitter</a></li>
+<li><a class="text-slate-500 text-sm hover:text-indigo-600 transition-colors" href="#">GitHub</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-headline font-semibold text-indigo-900 mb-4">Legal</h5>
+<ul class="space-y-2">
+<li><a class="text-slate-500 text-sm hover:text-indigo-600 transition-colors" href="#">Privacy</a></li>
+<li><a class="text-slate-500 text-sm hover:text-indigo-600 transition-colors" href="#">Terms</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-6 py-8 border-t border-slate-200/50 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-slate-500 text-xs">© 2026 EphemDocs. Secure. Ephemeral. Intelligent.</p>
+<div class="flex gap-4">
+<span class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-500 cursor-pointer hover:bg-indigo-100 hover:text-indigo-600 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="language">language</span>
+</span>
+<span class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-500 cursor-pointer hover:bg-indigo-100 hover:text-indigo-600 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="lock_open">lock_open</span>
+</span>
+</div>
+</div>
+</footer>
+</body></html>
